@@ -1,0 +1,16 @@
+[
+  {
+    "id": "tangem-wallet-2026-11-23",
+    "date": "2026-11-23",
+    "dateLabel": "23 November 2026",
+    "category": "Event Workshop",
+    "location": "UPN \"Veteran\" Jawa Timur",
+    "title": "Workshop BlockchainUPN x Tangem Wallet",
+    "description": "Sesi workshop bersama Tangem membahas keamanan aset digital, konsep self-custody, manajemen private key, serta praktik langsung penggunaan hardware wallet bersama mahasiswa.",
+    "images": [
+      "/assets/aistudio/image_97342311.png",
+      "/assets/aistudio/image_0b9e8db6.png"
+    ],
+    "createdAt": "2026-11-23T09:00:00.000Z"
+  }
+]

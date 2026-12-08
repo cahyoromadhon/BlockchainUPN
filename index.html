@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BlockchainUPN</title>
+    <meta name="description"
+        content="Komunitas mahasiswa untuk belajar, membangun, dan berkolaborasi di dunia blockchain.">
+    <link rel="icon" type="image/png" href="/assets/logo-emblem.png">
 
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -25,7 +28,8 @@
                     },
                     colors: {
                         matte: '#121212',
-                        accent: '#3b82f6', // Biru sebagai aksen
+                        brand: '#2e483b',  // Hijau utama dari logo baru
+                        accent: '#63a382', // Hijau aksen kontras tinggi di latar gelap
                         muted: '#a3a3a3',
                         surface: '#181818'
                     }
@@ -63,7 +67,7 @@
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: #3b82f6;
+            background: #63a382;
         }
 
         /* Efek garis halus di latar belakang */
@@ -73,36 +77,187 @@
                 linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
         }
+
+        /* Sentuhan cahaya putih halus di latar hitam */
+        .hero-glow {
+            background-image: radial-gradient(circle at 82% 45%, rgba(255, 255, 255, 0.08), transparent 52%);
+        }
+
+        /* Indikator garis bawah navbar */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px;
+            height: 2px;
+            background-color: #63a382;
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.is-active::after {
+            transform: scaleX(1);
+        }
+
+        /* Pertahankan hanya 1 underline: saat salah satu link dihover, sembunyikan underline aktif lainnya */
+        nav:has(.nav-link:hover) .nav-link.is-active:not(:hover)::after {
+            transform: scaleX(0);
+        }
+
+        nav:has(.nav-link:hover) .nav-link.is-active:not(:hover) {
+            color: #a3a3a3;
+        }
+
+        /* Mulai garis vertikal timeline tepat di titik node pertama */
+        #timeline-visible > [data-timeline-item]:first-child .timeline-row-line {
+            top: 51px;
+        }
+
+        @media (min-width: 768px) {
+            #timeline-visible > [data-timeline-item]:first-child .timeline-row-line {
+                top: 67px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nav-link::after {
+                transition: none;
+            }
+        }
     </style>
 </head>
 
-<body class="antialiased relative selection:bg-accent selection:text-white bg-grid">
+<body class="antialiased relative selection:bg-brand selection:text-white bg-grid">
+
+    <!-- Navbar -->
+    <header id="site-header"
+        class="fixed top-0 inset-x-0 z-50 bg-matte/85 backdrop-blur-md border-b border-white/10 transition-colors duration-200">
+        <div class="max-w-[90rem] mx-auto px-5 md:px-20 lg:px-32 h-16 md:h-20 flex items-center justify-between gap-8">
+            <!-- Zone 1: Brand -->
+            <a href="#beranda" data-scroll-target="beranda"
+                class="flex items-center gap-3 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg">
+                <span
+                    class="w-8 h-9 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                    <img src="/assets/logo-emblem.png" alt="Logo BlockchainUPN"
+                        class="w-full h-full object-contain" referrerPolicy="no-referrer">
+                </span>
+                <span class="font-bold text-base md:text-lg tracking-tight text-white">
+                    Blockchain<span class="text-accent">UPN</span>
+                </span>
+            </a>
+
+            <!-- Zone 2: Nav Links -->
+            <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-8">
+                <a href="#beranda" data-scroll-target="beranda" data-nav-link="beranda"
+                    class="nav-link is-active text-xs uppercase tracking-[0.2em] font-medium text-white hover:text-accent transition-colors whitespace-nowrap shrink-0 py-1">
+                    Beranda
+                </a>
+                <a href="#tentang" data-scroll-target="tentang" data-nav-link="tentang"
+                    class="nav-link text-xs uppercase tracking-[0.2em] font-medium text-muted hover:text-white transition-colors whitespace-nowrap shrink-0 py-1">
+                    Tentang
+                </a>
+                <a href="#program" data-scroll-target="program" data-nav-link="program"
+                    class="nav-link text-xs uppercase tracking-[0.2em] font-medium text-muted hover:text-white transition-colors whitespace-nowrap shrink-0 py-1">
+                    Program
+                </a>
+                <a href="#kontak" data-scroll-target="kontak" data-nav-link="kontak"
+                    class="nav-link text-xs uppercase tracking-[0.2em] font-medium text-muted hover:text-white transition-colors whitespace-nowrap shrink-0 py-1">
+                    Kontak
+                </a>
+            </nav>
+
+            <!-- Zone 3: Primary Action & Mobile Toggle -->
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="https://forms.gle/SaDLW39DxkVgmEH17" target="_blank" rel="noopener noreferrer"
+                    class="hidden md:inline-flex items-center gap-2 border border-white/20 rounded-full px-5 py-2.5 text-xs uppercase tracking-[0.18em] font-medium text-white hover:border-accent hover:bg-brand/70 transition-all duration-200 whitespace-nowrap shrink-0">
+                    <span>Gabung</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+
+                <button id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+                    aria-controls="mobile-menu"
+                    class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-white/15 text-white hover:border-accent hover:text-accent transition-colors">
+                    <svg id="menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                    <svg id="menu-icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-matte/95 backdrop-blur-md px-5 py-4">
+            <nav aria-label="Navigasi Mobile" class="flex flex-col gap-1">
+                <a href="#beranda" data-scroll-target="beranda" data-nav-link="beranda"
+                    class="min-h-[44px] flex items-center text-xs uppercase tracking-[0.2em] font-medium text-white hover:text-accent transition-colors">
+                    Beranda
+                </a>
+                <a href="#tentang" data-scroll-target="tentang" data-nav-link="tentang"
+                    class="min-h-[44px] flex items-center text-xs uppercase tracking-[0.2em] font-medium text-muted hover:text-white transition-colors">
+                    Tentang
+                </a>
+                <a href="#program" data-scroll-target="program" data-nav-link="program"
+                    class="min-h-[44px] flex items-center text-xs uppercase tracking-[0.2em] font-medium text-muted hover:text-white transition-colors">
+                    Program
+                </a>
+                <a href="#kontak" data-scroll-target="kontak" data-nav-link="kontak"
+                    class="min-h-[44px] flex items-center text-xs uppercase tracking-[0.2em] font-medium text-muted hover:text-white transition-colors">
+                    Kontak
+                </a>
+                <a href="https://forms.gle/SaDLW39DxkVgmEH17" target="_blank" rel="noopener noreferrer"
+                    class="mt-3 min-h-[44px] inline-flex items-center justify-center gap-2 border border-white/20 rounded-full px-5 py-2.5 text-xs uppercase tracking-[0.18em] font-medium text-white hover:border-accent hover:bg-brand/70 transition-all duration-200">
+                    <span>Gabung Komunitas</span>
+                </a>
+            </nav>
+        </div>
+    </header>
 
     <main class="relative z-10">
 
         <!-- Section 1: Hero (Beranda) -->
         <section id="beranda"
-            class="min-h-screen flex flex-col justify-center px-5 md:px-20 lg:px-32 py-16 md:py-20 relative">
-            <div class="max-w-4xl">
-                <div class="flex items-center gap-4 mb-8 opacity-80">
-                    <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+            class="min-h-screen scroll-mt-20 flex flex-col justify-center px-5 md:px-20 lg:px-32 pt-28 pb-16 md:pt-32 md:pb-20 relative overflow-hidden hero-glow">
+            <div class="max-w-4xl relative z-30">
+                <div class="flex items-center gap-4 mb-8">
+                    <span class="text-accent text-sm font-semibold tracking-[0.2em] tabular-nums">01</span>
+                    <div class="h-px w-8 bg-accent/60"></div>
                     <span class="text-xs uppercase tracking-[0.3em] text-accent font-semibold">Blockchain
                         Community</span>
                 </div>
 
-                <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8 leading-[1.05]">
+                <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8 leading-[1.05] text-balance">
                     Blockchain<span
-                        class="text-transparent bg-clip-text bg-gradient-to-r from-white to-muted">UPN</span>
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-white via-white/95 to-white/75 drop-shadow-[0_0_24px_rgba(255,255,255,0.22)]">UPN</span>
                 </h1>
 
                 <p class="text-muted text-base md:text-xl font-light leading-relaxed mb-10 md:mb-12 max-w-2xl">
                     Komunitas mahasiswa untuk belajar, membangun, dan berkolaborasi di dunia blockchain.
                 </p>
 
-                <a href="https://example.com/grup-web3-campus" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-3 border border-white/20 rounded-full px-5 md:px-6 py-3.5 md:py-4 group hover:border-accent hover:bg-accent/10 transition-all duration-300">
+                <a href="https://forms.gle/SaDLW39DxkVgmEH17" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-3 border border-white/20 rounded-full px-5 md:px-6 py-3.5 md:py-4 group hover:border-accent hover:bg-brand/60 transition-all duration-300">
                     <span
-                        class="text-sm uppercase tracking-widest font-medium group-hover:text-accent transition-colors">I'm
+                        class="text-sm uppercase tracking-widest font-medium group-hover:text-white transition-colors">I'm
                         Interested</span>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round"
@@ -118,15 +273,15 @@
 
         <!-- Section 2: Tentang Kami -->
         <section id="tentang"
-            class="min-h-[60vh] flex flex-col justify-center px-5 md:px-20 lg:px-32 py-20 md:py-24 border-t border-white/5 bg-surface/30 relative overflow-hidden">
+            class="min-h-[60vh] scroll-mt-20 flex flex-col justify-center px-5 md:px-20 lg:px-32 py-20 md:py-24 border-t border-white/5 bg-surface/30 relative overflow-hidden">
             <div class="max-w-3xl relative z-10">
                 <div class="flex items-center gap-4 mb-8">
-                    <span class="text-accent text-sm font-semibold tracking-[0.2em]">02</span>
-                    <div class="h-px w-8 bg-white/20"></div>
+                    <span class="text-accent text-sm font-semibold tracking-[0.2em] tabular-nums">02</span>
+                    <div class="h-px w-8 bg-accent/50"></div>
                     <span class="text-xs uppercase tracking-[0.2em] text-muted font-medium">About Us</span>
                 </div>
 
-                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-10 leading-tight">
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-10 leading-tight text-balance">
                     What is BlockchainUPN?
                 </h2>
 
@@ -147,133 +302,279 @@
 
         <!-- Section 3: Program -->
         <section id="program"
-            class="py-20 md:py-32 px-5 md:px-20 lg:px-32 border-t border-white/5 relative overflow-hidden">
-            <div class="w-full xl:max-w-[90rem] relative z-10">
-                <div class="flex items-center gap-4 mb-12">
-                    <span class="text-accent text-sm font-semibold tracking-[0.2em]">03</span>
-                    <div class="h-px w-8 bg-white/20"></div>
-                    <span class="text-xs uppercase tracking-[0.2em] text-muted font-medium">Program</span>
+            class="py-20 md:py-32 scroll-mt-20 px-5 md:px-20 lg:px-32 border-t border-white/5 relative overflow-hidden">
+            <div class="w-full xl:max-w-[90rem] relative">
+                <div class="relative z-10 max-w-xl">
+                    <div class="flex items-center gap-4 mb-12">
+                        <span class="text-accent text-sm font-semibold tracking-[0.2em] tabular-nums">03</span>
+                        <div class="h-px w-8 bg-accent/50"></div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-muted font-medium">Program</span>
+                    </div>
+
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-12 md:mb-20 text-balance">
+                        Our Program
+                    </h2>
                 </div>
 
-                <h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-12 md:mb-20">
-                    Our Program
-                </h2>
+                <!-- Wrapper Timeline Keseluruhan (garis lurus menyatu saat dropdown dibuka/tutup) -->
+                <div class="relative z-30 border-t border-white/10">
 
-                <div class="flex flex-col border-t border-white/10">
+                    <!-- Timeline Kegiatan Utama (default compact) -->
+                    <div id="timeline-visible" class="flex flex-col">
 
-                    <!-- Item 01: Learn -->
-                    <div
-                        class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 py-10 md:py-14 border-b border-white/10 items-start hover:bg-white/[0.02] transition-colors duration-300 group">
-                        <div class="md:col-span-3 lg:col-span-3">
-                            <h3
-                                class="text-2xl md:text-3xl font-semibold tracking-wide text-white/90 group-hover:text-accent transition-colors duration-300">
-                                Learn</h3>
-                        </div>
-                        <div class="md:col-span-5 lg:col-span-6 lg:pr-10">
-                            <p class="text-muted leading-relaxed font-light text-base md:text-lg">
-                                Pelajari dasar blockchain, kriptografi, smart contract, Solidity, Rust, dan dApps
-                                melalui sesi belajar yang terarah.
-                            </p>
-                        </div>
-                        <div
-                            class="md:col-span-4 lg:col-span-3 mt-1 md:mt-0 relative overflow-hidden rounded-xl border border-white/10 group-hover:border-white/20 transition-all duration-300">
-                            <div class="aspect-[4/3] bg-surface w-full">
-                                <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=600&q=80"
-                                    alt="Sesi Belajar"
-                                    class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                        <!-- Event 01: Workshop BlockchainUPN x Tangem Wallet -->
+                        <div data-timeline-item
+                            class="relative grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 py-10 md:py-14 border-b border-white/10 items-start hover:bg-brand/[0.12] transition-colors duration-300 group">
+                            <span aria-hidden="true"
+                                class="timeline-row-line pointer-events-none absolute left-0 top-0 bottom-0 w-px bg-white/15"></span>
+                            <!-- Kolom Kiri: Timeline Tanggal & Waktu -->
+                            <div class="md:col-span-3 lg:col-span-3">
+                                <div class="relative pl-6">
+                                    <span aria-hidden="true"
+                                        class="absolute -left-[4.5px] top-1.5 w-2.5 h-2.5 rotate-45 bg-accent z-10"></span>
+                                    <time datetime="2026-11-23"
+                                        class="block text-base md:text-lg font-semibold tracking-wide text-white tabular-nums">
+                                        23 November 2026
+                                    </time>
+                                    <p class="mt-2 text-xs uppercase tracking-[0.18em] text-accent font-medium">
+                                        Event Workshop
+                                    </p>
+                                    <p class="mt-1 text-xs text-muted font-light">
+                                        UPN "Veteran" Jawa Timur
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Kolom Tengah: Kegiatan yang Dikerjakan -->
+                            <div class="md:col-span-5 lg:col-span-6 lg:pr-10">
+                                <h3
+                                    class="text-2xl md:text-3xl font-semibold tracking-wide text-white/90 group-hover:text-accent transition-colors duration-300 mb-4">
+                                    Workshop BlockchainUPN x Tangem Wallet
+                                </h3>
+                                <p class="text-muted leading-relaxed font-light text-base md:text-lg">
+                                    Sesi workshop bersama Tangem membahas keamanan aset digital, konsep self-custody,
+                                    manajemen private key, serta praktik langsung penggunaan hardware wallet bersama
+                                    mahasiswa.
+                                </p>
+                            </div>
+
+                            <!-- Kolom Kanan: 1 Format Pict Otomatis Tergeser -->
+                            <div
+                                class="md:col-span-4 lg:col-span-3 mt-1 md:mt-0 relative overflow-hidden rounded-xl border border-white/10 group-hover:border-accent/40 transition-all duration-300">
+                                <div class="aspect-[4/3] bg-surface w-full overflow-hidden">
+                                    <div data-auto-slider data-interval="3800"
+                                        class="flex w-full h-full transition-transform duration-700 ease-in-out">
+                                        <img src="/assets/aistudio/image_97342311.png"
+                                            alt="Dokumentasi Workshop BlockchainUPN x Tangem Wallet bersama peserta"
+                                            referrerPolicy="no-referrer"
+                                            class="w-full h-full shrink-0 object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700">
+                                        <img src="/assets/aistudio/image_0b9e8db6.png"
+                                            alt="Peserta mengikuti sesi praktik Workshop BlockchainUPN x Tangem Wallet"
+                                            referrerPolicy="no-referrer"
+                                            class="w-full h-full shrink-0 object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700">
+                                    </div>
+                                </div>
                             </div>
                         </div>
+
                     </div>
 
-                    <!-- Item 02: Build -->
-                    <div
-                        class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 py-10 md:py-14 border-b border-white/10 items-start hover:bg-white/[0.02] transition-colors duration-300 group">
-                        <div class="md:col-span-3 lg:col-span-3">
-                            <h3
-                                class="text-2xl md:text-3xl font-semibold tracking-wide text-white/90 group-hover:text-accent transition-colors duration-300">
-                                Build</h3>
-                        </div>
-                        <div class="md:col-span-5 lg:col-span-6 lg:pr-10">
-                            <p class="text-muted leading-relaxed font-light text-base md:text-lg">
-                                Ubah ide menjadi proyek Web3 nyata dengan bimbingan tentang pengembangan, keamanan,
-                                optimasi gas, dan deployment.
-                            </p>
-                        </div>
+                    <!-- Panel Dropdown Lanjutan Timeline (langsung menyambung garis lurus ke atas) -->
+                    <div id="program-dropdown-panel" class="hidden">
+                        <div id="timeline-overflow" class="flex flex-col"></div>
+
+                        <div id="routine-list" class="flex flex-col">
+                        <!-- Item Rutin 01: Learn -->
                         <div
-                            class="md:col-span-4 lg:col-span-3 mt-1 md:mt-0 relative overflow-hidden rounded-xl border border-white/10 group-hover:border-white/20 transition-all duration-300">
-                            <div class="aspect-[4/3] bg-surface w-full">
-                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
-                                    alt="Membangun Proyek"
-                                    class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                            class="relative grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 py-10 md:py-14 border-b border-white/10 items-start hover:bg-brand/[0.12] transition-colors duration-300 group">
+                            <span aria-hidden="true"
+                                class="timeline-row-line pointer-events-none absolute left-0 top-0 bottom-0 w-px bg-white/15"></span>
+                            <div class="md:col-span-3 lg:col-span-3">
+                                <div class="relative pl-6">
+                                    <span aria-hidden="true"
+                                        class="absolute -left-[4.5px] top-1.5 w-2.5 h-2.5 rotate-45 bg-neutral-500 group-hover:bg-accent z-10 transition-colors"></span>
+                                    <span class="block text-base md:text-lg font-semibold tracking-wide text-white/90">
+                                        Program Rutin
+                                    </span>
+                                    <p class="mt-2 text-xs uppercase tracking-[0.18em] text-muted font-medium">
+                                        01 · Kurikulum
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="md:col-span-5 lg:col-span-6 lg:pr-10">
+                                <h3
+                                    class="text-2xl md:text-3xl font-semibold tracking-wide text-white/90 group-hover:text-accent transition-colors duration-300 mb-4">
+                                    Learn</h3>
+                                <p class="text-muted leading-relaxed font-light text-base md:text-lg">
+                                    Pelajari dasar blockchain, kriptografi, smart contract, Solidity, Rust, dan dApps
+                                    melalui sesi belajar yang terarah.
+                                </p>
+                            </div>
+                            <div
+                                class="md:col-span-4 lg:col-span-3 mt-1 md:mt-0 relative overflow-hidden rounded-xl border border-white/10 group-hover:border-accent/40 transition-all duration-300">
+                                <div class="aspect-[4/3] bg-surface w-full flex items-center justify-center">
+                                    <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=600&q=80"
+                                        alt="Sesi Belajar" referrerPolicy="no-referrer"
+                                        onerror="this.style.display='none'"
+                                        class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Item 03: Share -->
-                    <div
-                        class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 py-10 md:py-14 border-b border-white/10 items-start hover:bg-white/[0.02] transition-colors duration-300 group">
-                        <div class="md:col-span-3 lg:col-span-3">
-                            <h3
-                                class="text-2xl md:text-3xl font-semibold tracking-wide text-white/90 group-hover:text-accent transition-colors duration-300">
-                                Share</h3>
-                        </div>
-                        <div class="md:col-span-5 lg:col-span-6 lg:pr-10">
-                            <p class="text-muted leading-relaxed font-light text-base md:text-lg">
-                                Bagikan riset, temuan, dan ide Web3 melalui forum diskusi serta sesi presentasi
-                                komunitas.
-                            </p>
-                        </div>
+                        <!-- Item Rutin 02: Build -->
                         <div
-                            class="md:col-span-4 lg:col-span-3 mt-1 md:mt-0 relative overflow-hidden rounded-xl border border-white/10 group-hover:border-white/20 transition-all duration-300">
-                            <div class="aspect-[4/3] bg-surface w-full">
-                                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
-                                    alt="Berbagi Wawasan"
-                                    class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                            class="relative grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 py-10 md:py-14 border-b border-white/10 items-start hover:bg-brand/[0.12] transition-colors duration-300 group">
+                            <span aria-hidden="true"
+                                class="timeline-row-line pointer-events-none absolute left-0 top-0 bottom-0 w-px bg-white/15"></span>
+                            <div class="md:col-span-3 lg:col-span-3">
+                                <div class="relative pl-6">
+                                    <span aria-hidden="true"
+                                        class="absolute -left-[4.5px] top-1.5 w-2.5 h-2.5 rotate-45 bg-neutral-500 group-hover:bg-accent z-10 transition-colors"></span>
+                                    <span class="block text-base md:text-lg font-semibold tracking-wide text-white/90">
+                                        Program Rutin
+                                    </span>
+                                    <p class="mt-2 text-xs uppercase tracking-[0.18em] text-muted font-medium">
+                                        02 · Praktik
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="md:col-span-5 lg:col-span-6 lg:pr-10">
+                                <h3
+                                    class="text-2xl md:text-3xl font-semibold tracking-wide text-white/90 group-hover:text-accent transition-colors duration-300 mb-4">
+                                    Build</h3>
+                                <p class="text-muted leading-relaxed font-light text-base md:text-lg">
+                                    Ubah ide menjadi proyek Web3 nyata dengan bimbingan tentang pengembangan, keamanan,
+                                    optimasi gas, dan deployment.
+                                </p>
+                            </div>
+                            <div
+                                class="md:col-span-4 lg:col-span-3 mt-1 md:mt-0 relative overflow-hidden rounded-xl border border-white/10 group-hover:border-accent/40 transition-all duration-300">
+                                <div class="aspect-[4/3] bg-surface w-full flex items-center justify-center">
+                                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+                                        alt="Membangun Proyek" referrerPolicy="no-referrer"
+                                        onerror="this.style.display='none'"
+                                        class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Item 04: Collab -->
-                    <div
-                        class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 py-10 md:py-14 border-b border-white/10 items-start hover:bg-white/[0.02] transition-colors duration-300 group">
-                        <div class="md:col-span-3 lg:col-span-3">
-                            <h3
-                                class="text-2xl md:text-3xl font-semibold tracking-wide text-white/90 group-hover:text-accent transition-colors duration-300">
-                                Collab</h3>
-                        </div>
-                        <div class="md:col-span-5 lg:col-span-6 lg:pr-10">
-                            <p class="text-muted leading-relaxed font-light text-base md:text-lg">
-                                Bangun koneksi dengan developer, designer, dan kontributor lain untuk mengerjakan
-                                proyek serta hackathon bersama.
-                            </p>
-                        </div>
+                        <!-- Item Rutin 03: Share -->
                         <div
-                            class="md:col-span-4 lg:col-span-3 mt-1 md:mt-0 relative overflow-hidden rounded-xl border border-white/10 group-hover:border-white/20 transition-all duration-300">
-                            <div class="aspect-[4/3] bg-surface w-full">
-                                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80"
-                                    alt="Kolaborasi"
-                                    class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                            class="relative grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 py-10 md:py-14 border-b border-white/10 items-start hover:bg-brand/[0.12] transition-colors duration-300 group">
+                            <span aria-hidden="true"
+                                class="timeline-row-line pointer-events-none absolute left-0 top-0 bottom-0 w-px bg-white/15"></span>
+                            <div class="md:col-span-3 lg:col-span-3">
+                                <div class="relative pl-6">
+                                    <span aria-hidden="true"
+                                        class="absolute -left-[4.5px] top-1.5 w-2.5 h-2.5 rotate-45 bg-neutral-500 group-hover:bg-accent z-10 transition-colors"></span>
+                                    <span class="block text-base md:text-lg font-semibold tracking-wide text-white/90">
+                                        Program Rutin
+                                    </span>
+                                    <p class="mt-2 text-xs uppercase tracking-[0.18em] text-muted font-medium">
+                                        03 · Diskusi
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="md:col-span-5 lg:col-span-6 lg:pr-10">
+                                <h3
+                                    class="text-2xl md:text-3xl font-semibold tracking-wide text-white/90 group-hover:text-accent transition-colors duration-300 mb-4">
+                                    Share</h3>
+                                <p class="text-muted leading-relaxed font-light text-base md:text-lg">
+                                    Bagikan riset, temuan, dan ide Web3 melalui forum diskusi serta sesi presentasi
+                                    komunitas.
+                                </p>
+                            </div>
+                            <div
+                                class="md:col-span-4 lg:col-span-3 mt-1 md:mt-0 relative overflow-hidden rounded-xl border border-white/10 group-hover:border-accent/40 transition-all duration-300">
+                                <div class="aspect-[4/3] bg-surface w-full flex items-center justify-center">
+                                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
+                                        alt="Berbagi Wawasan" referrerPolicy="no-referrer"
+                                        onerror="this.style.display='none'"
+                                        class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                                </div>
                             </div>
                         </div>
+
+                        <!-- Item Rutin 04: Collab -->
+                        <div
+                            class="relative grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 py-10 md:py-14 border-b border-white/10 items-start hover:bg-brand/[0.12] transition-colors duration-300 group">
+                            <span aria-hidden="true"
+                                class="timeline-row-line pointer-events-none absolute left-0 top-0 bottom-0 w-px bg-white/15"></span>
+                            <div class="md:col-span-3 lg:col-span-3">
+                                <div class="relative pl-6">
+                                    <span aria-hidden="true"
+                                        class="absolute -left-[4.5px] top-1.5 w-2.5 h-2.5 rotate-45 bg-neutral-500 group-hover:bg-accent z-10 transition-colors"></span>
+                                    <span class="block text-base md:text-lg font-semibold tracking-wide text-white/90">
+                                        Program Rutin
+                                    </span>
+                                    <p class="mt-2 text-xs uppercase tracking-[0.18em] text-muted font-medium">
+                                        04 · Kolaborasi
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="md:col-span-5 lg:col-span-6 lg:pr-10">
+                                <h3
+                                    class="text-2xl md:text-3xl font-semibold tracking-wide text-white/90 group-hover:text-accent transition-colors duration-300 mb-4">
+                                    Collab</h3>
+                                <p class="text-muted leading-relaxed font-light text-base md:text-lg">
+                                    Bangun koneksi dengan developer, designer, dan kontributor lain untuk mengerjakan
+                                    proyek serta hackathon bersama.
+                                </p>
+                            </div>
+                            <div
+                                class="md:col-span-4 lg:col-span-3 mt-1 md:mt-0 relative overflow-hidden rounded-xl border border-white/10 group-hover:border-accent/40 transition-all duration-300">
+                                <div class="aspect-[4/3] bg-surface w-full flex items-center justify-center">
+                                    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80"
+                                        alt="Kolaborasi" referrerPolicy="no-referrer"
+                                        onerror="this.style.display='none'"
+                                        class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+
                     </div>
 
+                    <!-- Tombol Dropdown menyatu di ujung garis timeline -->
+                    <div id="program-dropdown-row" class="relative pl-6 py-8">
+                        <span aria-hidden="true"
+                            class="pointer-events-none absolute left-0 top-0 h-[52px] w-px bg-white/15"></span>
+                        <span aria-hidden="true"
+                            class="pointer-events-none absolute left-0 top-[52px] w-6 h-px bg-white/15"></span>
+                        <span aria-hidden="true"
+                            class="pointer-events-none absolute -left-[4.5px] top-[47px] w-2.5 h-2.5 rotate-45 bg-surface border border-white/40 z-10"></span>
+                        <button id="program-dropdown-toggle" type="button" aria-expanded="false"
+                            aria-controls="program-dropdown-panel"
+                            class="inline-flex items-center gap-3 border border-white/20 rounded-full px-5 md:px-6 py-3 text-xs uppercase tracking-[0.18em] font-medium text-white hover:border-accent hover:bg-brand/60 transition-all duration-200 whitespace-nowrap shrink-0">
+                            <span id="program-dropdown-label">Lihat Program &amp; Kegiatan Lainnya</span>
+                            <svg id="program-dropdown-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                class="transition-transform duration-300" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <div data-line-art="program"></div>
         </section>
 
-        <!-- Section 4: Footer -->
-        <footer
-            class="px-5 md:px-20 lg:px-32 pt-16 md:pt-20 pb-8 md:pb-10 bg-surface/40 border-t border-white/10 relative overflow-hidden">
+        <!-- Section 4: Footer / Kontak -->
+        <footer id="kontak"
+            class="scroll-mt-20 px-5 md:px-20 lg:px-32 pt-16 md:pt-20 pb-8 md:pb-10 bg-surface/40 border-t border-white/10 relative overflow-hidden">
             <!-- Footer Top Half -->
             <div
                 class="flex flex-col lg:flex-row justify-between items-start gap-12 lg:gap-16 mb-12 md:mb-16 relative z-10">
 
                 <!-- Left Column: Logo & Socials -->
                 <div class="flex flex-col gap-8 lg:w-1/3">
-                    <!-- Text Logo -->
-                    <div class="font-bold text-2xl tracking-tighter">BlockchainUPN</div>
+                    <!-- Brand Logo -->
+                    <a href="#beranda" data-scroll-target="beranda"
+                        class="inline-flex w-52 items-center justify-start opacity-95 hover:opacity-100 transition-opacity">
+                        <img src="/assets/logo-full.png" alt="Logo BlockchainUPN"
+                            class="w-full h-auto object-contain" referrerPolicy="no-referrer">
+                    </a>
                     <!-- Social Icons (Minimalist SVGs) -->
                     <div class="flex items-center gap-6">
                         <!-- X (Twitter) Icon -->
@@ -319,10 +620,20 @@
                     <!-- Contact Block -->
                     <div>
                         <h4 class="font-medium text-white mb-6 text-sm">Kontak</h4>
-                        <div class="flex flex-col gap-3 text-sm font-light text-muted">
-                            <p>Phone: -</p>
-                            <p>Email: <a href="mailto:support@web3campus.id"
-                                    class="hover:text-accent transition-colors">support@blockchainupn</a></p>
+                        <div class="flex flex-col items-start gap-4">
+                            <a href="mailto:support@blockchainupn.id" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2.5 border border-white/20 rounded-full px-5 py-2.5 text-xs uppercase tracking-[0.18em] font-medium text-white hover:border-accent hover:bg-brand/60 transition-all duration-200 group">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                    class="text-muted group-hover:text-accent transition-colors" aria-hidden="true">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                </svg>
+                                <span>Get in touch</span>
+                            </a>
+                            <p class="text-xs text-muted font-light">
+                                support@blockchainupn.id
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -351,7 +662,1448 @@
         </footer>
     </main>
 
+    <!-- Hidden PC-Only Admin Modal (dipicu dengan klik pattern Our Program di layar desktop) -->
+    <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title"
+        class="fixed inset-0 z-[70] hidden items-center justify-center p-6 bg-black/80 backdrop-blur-sm">
+        <div id="admin-modal-card"
+            class="w-full max-w-md bg-surface border border-white/15 rounded-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <img src="/assets/logo-emblem.png" alt="" class="w-5 h-5 object-contain shrink-0">
+                    <h2 id="admin-modal-title" class="text-sm font-semibold tracking-wide text-white truncate">
+                        Admin Panel
+                    </h2>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="admin-logout-btn" type="button"
+                        class="hidden px-3 py-1.5 rounded-lg border border-white/15 text-xs font-medium text-muted hover:text-white hover:border-white/30 transition-colors whitespace-nowrap">
+                        Keluar
+                    </button>
+                    <button id="admin-close-btn" type="button" aria-label="Tutup panel admin"
+                        class="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-white/15 text-muted hover:text-white hover:border-white/30 transition-colors">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- View 1: First-Run Setup (hanya tampil jika kredensial admin belum pernah diatur) -->
+            <form id="admin-setup-form" class="hidden p-6 space-y-4">
+                <p class="text-xs text-muted leading-relaxed">
+                    Belum ada akun admin terdaftar. Buat username dan password admin pertama untuk mengelola timeline program.
+                </p>
+                <div>
+                    <label for="setup-username" class="block text-xs font-medium text-muted mb-1.5">Username</label>
+                    <input id="setup-username" type="text" required minlength="3" maxlength="40" autocomplete="username"
+                        placeholder="adminupn"
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-matte border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent">
+                </div>
+                <div>
+                    <label for="setup-password" class="block text-xs font-medium text-muted mb-1.5">Password</label>
+                    <input id="setup-password" type="password" required minlength="6" maxlength="128"
+                        autocomplete="new-password" placeholder="Minimal 6 karakter"
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-matte border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent">
+                </div>
+                <div>
+                    <label for="setup-password-confirm" class="block text-xs font-medium text-muted mb-1.5">Konfirmasi Password</label>
+                    <input id="setup-password-confirm" type="password" required minlength="6" maxlength="128"
+                        autocomplete="new-password" placeholder="Ulangi password"
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-matte border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent">
+                </div>
+                <p id="setup-error" class="hidden text-xs text-red-400"></p>
+                <button type="submit" id="setup-submit-btn"
+                    class="w-full py-2.5 px-4 rounded-lg bg-brand border border-accent/40 text-xs uppercase tracking-[0.18em] font-semibold text-white hover:bg-accent hover:text-matte transition-colors">
+                    Simpan &amp; Masuk
+                </button>
+            </form>
+
+            <!-- View 2: Login Modal (Username & Password) -->
+            <form id="admin-login-form" class="hidden p-6 space-y-4">
+                <div>
+                    <label for="login-username" class="block text-xs font-medium text-muted mb-1.5">Username</label>
+                    <input id="login-username" type="text" required autocomplete="username" placeholder="Masukkan username"
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-matte border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent">
+                </div>
+                <div>
+                    <label for="login-password" class="block text-xs font-medium text-muted mb-1.5">Password</label>
+                    <input id="login-password" type="password" required autocomplete="current-password"
+                        placeholder="Masukkan password"
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-matte border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent">
+                </div>
+                <p id="login-error" class="hidden text-xs text-red-400"></p>
+                <button type="submit" id="login-submit-btn"
+                    class="w-full py-2.5 px-4 rounded-lg bg-brand border border-accent/40 text-xs uppercase tracking-[0.18em] font-semibold text-white hover:bg-accent hover:text-matte transition-colors">
+                    Masuk
+                </button>
+            </form>
+
+            <!-- View 3: Admin Dashboard (Tambah & Kelola Event Program) -->
+            <div id="admin-dashboard-view" class="hidden max-h-[82vh] overflow-y-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+                    <div class="lg:col-span-7 p-6">
+                        <!-- Form Tambah / Edit Event -->
+                        <form id="admin-event-form" class="space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5">
+                                    <h3 id="evt-form-heading" class="text-sm font-semibold text-white">Tambah Event Timeline</h3>
+                                    <button id="evt-cancel-edit-btn" type="button"
+                                        class="hidden px-2.5 py-1 rounded-md border border-white/15 text-[11px] font-medium text-muted hover:text-white hover:border-white/30 transition-colors">
+                                        Batal Edit
+                                    </button>
+                                </div>
+                                <span id="admin-active-user" class="text-xs text-accent"></span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="evt-date" class="block text-xs font-medium text-muted mb-1.5">Tanggal Event</label>
+                                    <input id="evt-date" type="date" required
+                                        class="w-full px-3.5 py-2 rounded-lg bg-matte border border-white/15 text-sm text-white tabular-nums focus:outline-none focus:border-accent">
+                                </div>
+                                <div>
+                                    <label for="evt-category" class="block text-xs font-medium text-muted mb-1.5">Kategori</label>
+                                    <input id="evt-category" type="text" required maxlength="60"
+                                        value="Event Workshop" placeholder="Event Workshop / Seminar"
+                                        class="w-full px-3.5 py-2 rounded-lg bg-matte border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="evt-location" class="block text-xs font-medium text-muted mb-1.5">Lokasi</label>
+                                <input id="evt-location" type="text" required maxlength="100"
+                                    value='UPN "Veteran" Jawa Timur' placeholder='UPN "Veteran" Jawa Timur'
+                                    class="w-full px-3.5 py-2 rounded-lg bg-matte border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent">
+                            </div>
+
+                            <div>
+                                <label for="evt-title" class="block text-xs font-medium text-muted mb-1.5">Judul Kegiatan</label>
+                                <input id="evt-title" type="text" required minlength="3" maxlength="140"
+                                    placeholder="Contoh: Workshop Smart Contract Solidity"
+                                    class="w-full px-3.5 py-2 rounded-lg bg-matte border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent">
+                            </div>
+
+                            <div>
+                                <label for="evt-description" class="block text-xs font-medium text-muted mb-1.5">Deskripsi Kegiatan</label>
+                                <textarea id="evt-description" required minlength="10" maxlength="800" rows="3"
+                                    placeholder="Ringkasan materi dan aktivitas yang dikerjakan..."
+                                    class="w-full px-3.5 py-2 rounded-lg bg-matte border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent resize-y"></textarea>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label class="block text-xs font-medium text-muted">Foto Dokumentasi (Multi-Slide)</label>
+                                    <span id="evt-images-count" class="text-xs text-muted tabular-nums">0 foto</span>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label for="evt-file-input"
+                                        class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-white/15 bg-matte text-xs font-medium text-white hover:border-accent transition-colors">
+                                        <span>Upload Foto</span>
+                                    </label>
+                                    <input id="evt-file-input" type="file" accept="image/png,image/jpeg,image/webp" multiple
+                                        class="hidden">
+
+                                    <div class="flex-1 flex items-center gap-2 min-w-[200px]">
+                                        <input id="evt-url-input" type="url" placeholder="Atau tempel URL gambar (https://...)"
+                                            class="w-full px-3 py-2 rounded-lg bg-matte border border-white/15 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-accent">
+                                        <button id="evt-url-add-btn" type="button"
+                                            class="px-3 py-2 rounded-lg border border-white/15 text-xs font-medium text-white hover:border-accent transition-colors whitespace-nowrap shrink-0">
+                                            Tambah URL
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div id="evt-images-preview" class="grid grid-cols-4 gap-2 pt-1"></div>
+                            </div>
+
+                            <p id="evt-form-status" class="hidden text-xs"></p>
+
+                            <button type="submit" id="evt-submit-btn"
+                                class="w-full py-2.5 px-4 rounded-lg bg-brand border border-accent/40 text-xs uppercase tracking-[0.18em] font-semibold text-white hover:bg-accent hover:text-matte transition-colors">
+                                Publikasikan ke Timeline
+                            </button>
+                        </form>
+
+                        <!-- Form Edit Program Rutin -->
+                        <form id="admin-routine-form" class="hidden space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5">
+                                    <h3 class="text-sm font-semibold text-white">Edit Program Rutin</h3>
+                                    <button id="routine-cancel-edit-btn" type="button"
+                                        class="px-2.5 py-1 rounded-md border border-white/15 text-[11px] font-medium text-muted hover:text-white hover:border-white/30 transition-colors">
+                                        Batal Edit
+                                    </button>
+                                </div>
+                                <span id="routine-active-user" class="text-xs text-accent"></span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="routine-label" class="block text-xs font-medium text-muted mb-1.5">Label</label>
+                                    <input id="routine-label" type="text" required minlength="2" maxlength="60"
+                                        placeholder="Program Rutin"
+                                        class="w-full px-3.5 py-2 rounded-lg bg-matte border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent">
+                                </div>
+                                <div>
+                                    <label for="routine-subtitle" class="block text-xs font-medium text-muted mb-1.5">Subjudul</label>
+                                    <input id="routine-subtitle" type="text" required minlength="2" maxlength="60"
+                                        placeholder="01 · Kurikulum"
+                                        class="w-full px-3.5 py-2 rounded-lg bg-matte border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="routine-title" class="block text-xs font-medium text-muted mb-1.5">Judul Program</label>
+                                <input id="routine-title" type="text" required minlength="2" maxlength="140"
+                                    placeholder="Learn"
+                                    class="w-full px-3.5 py-2 rounded-lg bg-matte border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent">
+                            </div>
+
+                            <div>
+                                <label for="routine-description" class="block text-xs font-medium text-muted mb-1.5">Deskripsi Program</label>
+                                <textarea id="routine-description" required minlength="10" maxlength="800" rows="3"
+                                    placeholder="Deskripsi lengkap program rutin..."
+                                    class="w-full px-3.5 py-2 rounded-lg bg-matte border border-white/15 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent resize-y"></textarea>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                <label class="block text-xs font-medium text-muted">Foto Program</label>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label for="routine-file-input"
+                                        class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-white/15 bg-matte text-xs font-medium text-white hover:border-accent transition-colors">
+                                        <span>Upload Foto</span>
+                                    </label>
+                                    <input id="routine-file-input" type="file" accept="image/png,image/jpeg,image/webp"
+                                        class="hidden">
+                                    <input id="routine-image-url" type="text" required
+                                        placeholder="URL gambar (https://... atau /uploads/...)"
+                                        class="flex-1 min-w-[200px] px-3 py-2 rounded-lg bg-matte border border-white/15 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-accent">
+                                </div>
+                                <div id="routine-image-preview" class="w-40 aspect-[4/3] rounded-lg overflow-hidden border border-white/15 bg-matte hidden"></div>
+                            </div>
+
+                            <p id="routine-form-status" class="hidden text-xs"></p>
+
+                            <button type="submit" id="routine-submit-btn"
+                                class="w-full py-2.5 px-4 rounded-lg bg-brand border border-accent/40 text-xs uppercase tracking-[0.18em] font-semibold text-white hover:bg-accent hover:text-matte transition-colors">
+                                Simpan Perubahan Program
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Daftar Event & Program Rutin Tersimpan -->
+                    <div class="lg:col-span-5 p-6 flex flex-col gap-6">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-sm font-semibold text-white">Event di Timeline</h3>
+                                <span id="admin-events-total" class="text-xs text-muted tabular-nums">0 event</span>
+                            </div>
+                            <div id="admin-events-list" class="space-y-3"></div>
+                        </div>
+
+                        <div class="pt-5 border-t border-white/10 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-sm font-semibold text-white">Program Rutin</h3>
+                                <span id="admin-routines-total" class="text-xs text-muted tabular-nums">0 program</span>
+                            </div>
+                            <div id="admin-routines-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="line-art.js"></script>
+    <script>
+        (() => {
+            const header = document.getElementById('site-header');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuToggle = document.getElementById('mobile-menu-toggle');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const navLinks = document.querySelectorAll('[data-nav-link]');
+            const scrollTriggers = document.querySelectorAll('[data-scroll-target]');
+            const sections = ['beranda', 'tentang', 'program', 'kontak']
+                .map((id) => document.getElementById(id))
+                .filter(Boolean);
+
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let activeAnimationId = null;
+            let isProgrammaticScroll = false;
+
+            const setMobileMenuOpen = (isOpen) => {
+                if (!mobileMenu || !menuToggle) return;
+                mobileMenu.classList.toggle('hidden', !isOpen);
+                menuToggle.setAttribute('aria-expanded', String(isOpen));
+                if (iconOpen && iconClose) {
+                    iconOpen.classList.toggle('hidden', isOpen);
+                    iconClose.classList.toggle('hidden', !isOpen);
+                }
+            };
+
+            if (menuToggle) {
+                menuToggle.addEventListener('click', () => {
+                    const isCurrentlyOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+                    setMobileMenuOpen(!isCurrentlyOpen);
+                });
+            }
+
+            const setActiveNav = (targetId) => {
+                navLinks.forEach((link) => {
+                    const isMatch = link.dataset.navLink === targetId;
+                    link.classList.toggle('is-active', isMatch);
+                    link.classList.toggle('text-white', isMatch);
+                    link.classList.toggle('text-muted', !isMatch);
+                });
+            };
+
+            const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+            const smoothScrollTo = (targetEl, targetId) => {
+                if (!targetEl) return;
+                const headerHeight = header ? header.offsetHeight : 0;
+                const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+                const rawTargetTop = Math.max(
+                    0,
+                    targetEl.getBoundingClientRect().top + window.scrollY - (targetEl.id === 'beranda' ? headerHeight : headerHeight - 1)
+                );
+                const targetTop = Math.min(maxScroll, rawTargetTop);
+
+                if (prefersReducedMotion.matches) {
+                    window.scrollTo({ top: targetTop, behavior: 'instant' });
+                    setActiveNav(targetId);
+                    return;
+                }
+
+                if (activeAnimationId !== null) {
+                    cancelAnimationFrame(activeAnimationId);
+                    activeAnimationId = null;
+                }
+
+                const startY = window.scrollY;
+                const distance = targetTop - startY;
+                if (Math.abs(distance) < 1) {
+                    setActiveNav(targetId);
+                    return;
+                }
+
+                isProgrammaticScroll = true;
+                const duration = Math.min(680, Math.max(360, Math.abs(distance) * 0.4));
+                const startTime = performance.now();
+
+                const step = (timestamp) => {
+                    const elapsed = Math.max(0, timestamp - startTime);
+                    const progress = Math.min(1, elapsed / duration);
+                    const eased = easeOutCubic(progress);
+
+                    window.scrollTo({ top: startY + distance * eased, behavior: 'instant' });
+
+                    if (progress < 1) {
+                        activeAnimationId = requestAnimationFrame(step);
+                    } else {
+                        activeAnimationId = null;
+                        isProgrammaticScroll = false;
+                        setActiveNav(targetId);
+                    }
+                };
+
+                activeAnimationId = requestAnimationFrame(step);
+            };
+
+            scrollTriggers.forEach((trigger) => {
+                trigger.addEventListener('click', (event) => {
+                    const targetId = trigger.dataset.scrollTarget;
+                    const targetEl = targetId ? document.getElementById(targetId) : null;
+                    if (!targetEl) return;
+
+                    event.preventDefault();
+                    setMobileMenuOpen(false);
+                    setActiveNav(targetId);
+                    smoothScrollTo(targetEl, targetId);
+                    history.replaceState(null, '', `#${targetId}`);
+                });
+            });
+
+            const updateActiveSectionOnScroll = () => {
+                if (isProgrammaticScroll) return;
+                const headerHeight = header ? header.offsetHeight : 80;
+                const scrollMarker = window.scrollY + headerHeight + 120;
+                const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+
+                if (nearBottom) {
+                    setActiveNav('kontak');
+                    return;
+                }
+
+                let currentId = sections[0]?.id || 'beranda';
+                for (const section of sections) {
+                    if (section.offsetTop <= scrollMarker) {
+                        currentId = section.id;
+                    }
+                }
+                setActiveNav(currentId);
+            };
+
+            window.addEventListener('scroll', updateActiveSectionOnScroll, { passive: true });
+            updateActiveSectionOnScroll();
+
+            // Dropdown kegiatan & program lainnya
+            const dropdownToggle = document.getElementById('program-dropdown-toggle');
+            const dropdownPanel = document.getElementById('program-dropdown-panel');
+            const dropdownLabel = document.getElementById('program-dropdown-label');
+            const dropdownChevron = document.getElementById('program-dropdown-chevron');
+            if (dropdownToggle && dropdownPanel) {
+                dropdownToggle.addEventListener('click', () => {
+                    const isHidden = dropdownPanel.classList.toggle('hidden');
+                    const isExpanded = !isHidden;
+                    dropdownToggle.setAttribute('aria-expanded', String(isExpanded));
+                    if (dropdownLabel) {
+                        dropdownLabel.textContent = isExpanded
+                            ? 'Tutup Program & Kegiatan Lainnya'
+                            : 'Lihat Program & Kegiatan Lainnya';
+                    }
+                    if (dropdownChevron) {
+                        dropdownChevron.classList.toggle('rotate-180', isExpanded);
+                    }
+                });
+            }
+
+            // Auto-slider mulus di dalam 1 frame foto (aspect-[4/3])
+            let activeSliderTimers = [];
+            const initAutoSliders = () => {
+                activeSliderTimers.forEach((id) => clearInterval(id));
+                activeSliderTimers = [];
+
+                document.querySelectorAll('[data-auto-slider]').forEach((track) => {
+                    if (track.dataset.sliderInit === '1') {
+                        const existingClones = track.querySelectorAll('[data-slider-clone="1"]');
+                        existingClones.forEach((node) => node.remove());
+                    }
+                    track.style.transition = 'none';
+                    track.style.transform = 'translateX(0%)';
+                    track.dataset.sliderInit = '1';
+
+                    const slides = Array.from(track.children);
+                    if (slides.length <= 1) return;
+
+                    const firstClone = slides[0].cloneNode(true);
+                    firstClone.setAttribute('aria-hidden', 'true');
+                    firstClone.dataset.sliderClone = '1';
+                    track.appendChild(firstClone);
+
+                    const totalOriginal = slides.length;
+                    const intervalMs = Number(track.dataset.interval) || 3800;
+                    let currentIndex = 0;
+
+                    const slideNext = () => {
+                        if (prefersReducedMotion.matches || document.hidden) return;
+                        currentIndex += 1;
+                        track.style.transition = '';
+                        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                    };
+
+                    const onEnd = () => {
+                        if (currentIndex >= totalOriginal) {
+                            track.style.transition = 'none';
+                            currentIndex = 0;
+                            track.style.transform = 'translateX(0%)';
+                            void track.offsetWidth;
+                        }
+                    };
+
+                    if (!track.dataset.listenerAttached) {
+                        track.addEventListener('transitionend', onEnd);
+                        track.dataset.listenerAttached = '1';
+                    }
+
+                    activeSliderTimers.push(setInterval(slideNext, intervalMs));
+                });
+            };
+
+            initAutoSliders();
+
+            // Helper aman untuk validasi URL gambar sebelum render ke DOM
+            const isSafeImageUrl = (url) => {
+                if (typeof url !== 'string') return false;
+                const trimmed = url.trim();
+                if (!trimmed) return false;
+                if (trimmed.startsWith('/assets/') || trimmed.startsWith('/uploads/')) return true;
+                try {
+                    const parsed = new URL(trimmed);
+                    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+                } catch {
+                    return false;
+                }
+            };
+
+            const MAX_DEFAULT_TIMELINE = 3;
+            const timelineVisible = document.getElementById('timeline-visible');
+            const timelineOverflow = document.getElementById('timeline-overflow');
+            const routineList = document.getElementById('routine-list');
+            const programDropdownRow = document.getElementById('program-dropdown-row');
+
+            const updateDropdownVisibility = () => {
+                if (!programDropdownRow) return;
+                const overflowCount = timelineOverflow ? timelineOverflow.children.length : 0;
+                const routineCount = routineList ? routineList.children.length : 0;
+                const hasExtra = overflowCount + routineCount > 0;
+                programDropdownRow.classList.toggle('hidden', !hasExtra);
+                if (!hasExtra && dropdownPanel && !dropdownPanel.classList.contains('hidden')) {
+                    dropdownPanel.classList.add('hidden');
+                    if (dropdownToggle) dropdownToggle.setAttribute('aria-expanded', 'false');
+                    if (dropdownLabel) dropdownLabel.textContent = 'Lihat Program & Kegiatan Lainnya';
+                    if (dropdownChevron) dropdownChevron.classList.remove('rotate-180');
+                }
+            };
+
+            const createTimelineRowElement = (evt) => {
+                const row = document.createElement('div');
+                row.dataset.timelineItem = '';
+                row.className = 'relative grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 py-10 md:py-14 border-b border-white/10 items-start hover:bg-brand/[0.12] transition-colors duration-300 group';
+
+                const spine = document.createElement('span');
+                spine.setAttribute('aria-hidden', 'true');
+                spine.className = 'timeline-row-line pointer-events-none absolute left-0 top-0 bottom-0 w-px bg-white/15';
+                row.appendChild(spine);
+
+                // Kolom kiri: tanggal & waktu
+                const colLeft = document.createElement('div');
+                colLeft.className = 'md:col-span-3 lg:col-span-3';
+                const leftInner = document.createElement('div');
+                leftInner.className = 'relative pl-6';
+
+                const node = document.createElement('span');
+                node.setAttribute('aria-hidden', 'true');
+                node.className = 'absolute -left-[4.5px] top-1.5 w-2.5 h-2.5 rotate-45 bg-accent z-10';
+                leftInner.appendChild(node);
+
+                const timeEl = document.createElement('time');
+                timeEl.setAttribute('datetime', String(evt.date || ''));
+                timeEl.className = 'block text-base md:text-lg font-semibold tracking-wide text-white tabular-nums';
+                timeEl.textContent = evt.dateLabel || evt.date || '';
+                leftInner.appendChild(timeEl);
+
+                const catEl = document.createElement('p');
+                catEl.className = 'mt-2 text-xs uppercase tracking-[0.18em] text-accent font-medium';
+                catEl.textContent = evt.category || 'Event';
+                leftInner.appendChild(catEl);
+
+                const locEl = document.createElement('p');
+                locEl.className = 'mt-1 text-xs text-muted font-light';
+                locEl.textContent = evt.location || '';
+                leftInner.appendChild(locEl);
+
+                colLeft.appendChild(leftInner);
+                row.appendChild(colLeft);
+
+                // Kolom tengah: judul & deskripsi
+                const colMid = document.createElement('div');
+                colMid.className = 'md:col-span-5 lg:col-span-6 lg:pr-10';
+
+                const titleEl = document.createElement('h3');
+                titleEl.className = 'text-2xl md:text-3xl font-semibold tracking-wide text-white/90 group-hover:text-accent transition-colors duration-300 mb-4';
+                titleEl.textContent = evt.title || '';
+                colMid.appendChild(titleEl);
+
+                const descEl = document.createElement('p');
+                descEl.className = 'text-muted leading-relaxed font-light text-base md:text-lg';
+                descEl.textContent = evt.description || '';
+                colMid.appendChild(descEl);
+
+                row.appendChild(colMid);
+
+                // Kolom kanan: 1 format pict auto-slider
+                const colRight = document.createElement('div');
+                colRight.className = 'md:col-span-4 lg:col-span-3 mt-1 md:mt-0 relative overflow-hidden rounded-xl border border-white/10 group-hover:border-accent/40 transition-all duration-300';
+
+                const frame = document.createElement('div');
+                frame.className = 'aspect-[4/3] bg-surface w-full overflow-hidden';
+
+                const track = document.createElement('div');
+                track.dataset.autoSlider = '';
+                track.dataset.interval = '3800';
+                track.className = 'flex w-full h-full transition-transform duration-700 ease-in-out';
+
+                const validImgs = (Array.isArray(evt.images) ? evt.images : []).filter(isSafeImageUrl);
+                validImgs.forEach((src, idx) => {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = `${evt.title || 'Dokumentasi'} (${idx + 1})`;
+                    img.referrerPolicy = 'no-referrer';
+                    img.className = 'w-full h-full shrink-0 object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700';
+                    img.onerror = () => { img.style.display = 'none'; };
+                    track.appendChild(img);
+                });
+
+                frame.appendChild(track);
+                colRight.appendChild(frame);
+                row.appendChild(colRight);
+
+                return row;
+            };
+
+            const createRoutineRowElement = (item) => {
+                const row = document.createElement('div');
+                row.className = 'relative grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 py-10 md:py-14 border-b border-white/10 items-start hover:bg-brand/[0.12] transition-colors duration-300 group';
+
+                const spine = document.createElement('span');
+                spine.setAttribute('aria-hidden', 'true');
+                spine.className = 'timeline-row-line pointer-events-none absolute left-0 top-0 bottom-0 w-px bg-white/15';
+                row.appendChild(spine);
+
+                const colLeft = document.createElement('div');
+                colLeft.className = 'md:col-span-3 lg:col-span-3';
+                const leftInner = document.createElement('div');
+                leftInner.className = 'relative pl-6';
+
+                const node = document.createElement('span');
+                node.setAttribute('aria-hidden', 'true');
+                node.className = 'absolute -left-[4.5px] top-1.5 w-2.5 h-2.5 rotate-45 bg-neutral-500 group-hover:bg-accent z-10 transition-colors';
+                leftInner.appendChild(node);
+
+                const labelEl = document.createElement('span');
+                labelEl.className = 'block text-base md:text-lg font-semibold tracking-wide text-white/90';
+                labelEl.textContent = item.label || 'Program Rutin';
+                leftInner.appendChild(labelEl);
+
+                const subEl = document.createElement('p');
+                subEl.className = 'mt-2 text-xs uppercase tracking-[0.18em] text-muted font-medium';
+                subEl.textContent = item.subtitle || '';
+                leftInner.appendChild(subEl);
+
+                colLeft.appendChild(leftInner);
+                row.appendChild(colLeft);
+
+                const colMid = document.createElement('div');
+                colMid.className = 'md:col-span-5 lg:col-span-6 lg:pr-10';
+
+                const titleEl = document.createElement('h3');
+                titleEl.className = 'text-2xl md:text-3xl font-semibold tracking-wide text-white/90 group-hover:text-accent transition-colors duration-300 mb-4';
+                titleEl.textContent = item.title || '';
+                colMid.appendChild(titleEl);
+
+                const descEl = document.createElement('p');
+                descEl.className = 'text-muted leading-relaxed font-light text-base md:text-lg';
+                descEl.textContent = item.description || '';
+                colMid.appendChild(descEl);
+
+                row.appendChild(colMid);
+
+                const colRight = document.createElement('div');
+                colRight.className = 'md:col-span-4 lg:col-span-3 mt-1 md:mt-0 relative overflow-hidden rounded-xl border border-white/10 group-hover:border-accent/40 transition-all duration-300';
+
+                const frame = document.createElement('div');
+                frame.className = 'aspect-[4/3] bg-surface w-full flex items-center justify-center';
+
+                if (isSafeImageUrl(item.image)) {
+                    const img = document.createElement('img');
+                    img.src = item.image;
+                    img.alt = item.alt || item.title || 'Program Rutin';
+                    img.referrerPolicy = 'no-referrer';
+                    img.className = 'w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700';
+                    img.onerror = () => { img.style.display = 'none'; };
+                    frame.appendChild(img);
+                }
+
+                colRight.appendChild(frame);
+                row.appendChild(colRight);
+
+                return row;
+            };
+
+            let cachedEvents = [];
+            let cachedRoutines = [];
+
+            const renderTimelineEvents = (events) => {
+                cachedEvents = Array.isArray(events) ? events : [];
+                if (!timelineVisible || !timelineOverflow) return;
+
+                timelineVisible.replaceChildren();
+                timelineOverflow.replaceChildren();
+
+                cachedEvents.slice(0, MAX_DEFAULT_TIMELINE).forEach((evt) => {
+                    timelineVisible.appendChild(createTimelineRowElement(evt));
+                });
+
+                cachedEvents.slice(MAX_DEFAULT_TIMELINE).forEach((evt) => {
+                    timelineOverflow.appendChild(createTimelineRowElement(evt));
+                });
+
+                initAutoSliders();
+                updateDropdownVisibility();
+            };
+
+            const renderRoutinePrograms = (routines) => {
+                cachedRoutines = Array.isArray(routines) ? routines : [];
+                if (!routineList) return;
+
+                routineList.replaceChildren();
+                cachedRoutines.forEach((item) => {
+                    routineList.appendChild(createRoutineRowElement(item));
+                });
+
+                updateDropdownVisibility();
+            };
+
+            const loadPublicEvents = async () => {
+                try {
+                    const res = await fetch('/api/events');
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    if (Array.isArray(data.events)) {
+                        renderTimelineEvents(data.events);
+                    }
+                    if (Array.isArray(data.routines)) {
+                        renderRoutinePrograms(data.routines);
+                    }
+                } catch {
+                    // Tetap gunakan konten awal jika offline
+                }
+            };
+
+            loadPublicEvents();
+
+            // =========================================================================
+            // Hidden PC-Only Admin Modal & Dashboard
+            // =========================================================================
+            const programPatternTrigger = document.getElementById('program-pattern-trigger');
+            const adminModal = document.getElementById('admin-modal');
+            const adminModalCard = document.getElementById('admin-modal-card');
+            const adminModalTitle = document.getElementById('admin-modal-title');
+            const adminCloseBtn = document.getElementById('admin-close-btn');
+            const adminLogoutBtn = document.getElementById('admin-logout-btn');
+
+            const setupForm = document.getElementById('admin-setup-form');
+            const setupUsername = document.getElementById('setup-username');
+            const setupPassword = document.getElementById('setup-password');
+            const setupPasswordConfirm = document.getElementById('setup-password-confirm');
+            const setupError = document.getElementById('setup-error');
+
+            const loginForm = document.getElementById('admin-login-form');
+            const loginUsername = document.getElementById('login-username');
+            const loginPassword = document.getElementById('login-password');
+            const loginError = document.getElementById('login-error');
+
+            const dashboardView = document.getElementById('admin-dashboard-view');
+            const adminActiveUser = document.getElementById('admin-active-user');
+            const eventForm = document.getElementById('admin-event-form');
+            const evtFormHeading = document.getElementById('evt-form-heading');
+            const evtCancelEditBtn = document.getElementById('evt-cancel-edit-btn');
+            const evtDate = document.getElementById('evt-date');
+            const evtCategory = document.getElementById('evt-category');
+            const evtLocation = document.getElementById('evt-location');
+            const evtTitle = document.getElementById('evt-title');
+            const evtDescription = document.getElementById('evt-description');
+            const evtFileInput = document.getElementById('evt-file-input');
+            const evtUrlInput = document.getElementById('evt-url-input');
+            const evtUrlAddBtn = document.getElementById('evt-url-add-btn');
+            const evtImagesPreview = document.getElementById('evt-images-preview');
+            const evtImagesCount = document.getElementById('evt-images-count');
+            const evtFormStatus = document.getElementById('evt-form-status');
+            const evtSubmitBtn = document.getElementById('evt-submit-btn');
+
+            const routineForm = document.getElementById('admin-routine-form');
+            const routineCancelEditBtn = document.getElementById('routine-cancel-edit-btn');
+            const routineActiveUser = document.getElementById('routine-active-user');
+            const routineLabel = document.getElementById('routine-label');
+            const routineSubtitle = document.getElementById('routine-subtitle');
+            const routineTitle = document.getElementById('routine-title');
+            const routineDescription = document.getElementById('routine-description');
+            const routineFileInput = document.getElementById('routine-file-input');
+            const routineImageUrl = document.getElementById('routine-image-url');
+            const routineImagePreview = document.getElementById('routine-image-preview');
+            const routineFormStatus = document.getElementById('routine-form-status');
+            const routineSubmitBtn = document.getElementById('routine-submit-btn');
+
+            const adminEventsList = document.getElementById('admin-events-list');
+            const adminEventsTotal = document.getElementById('admin-events-total');
+            const adminRoutinesList = document.getElementById('admin-routines-list');
+            const adminRoutinesTotal = document.getElementById('admin-routines-total');
+
+            // Token disimpan hanya di memori JS (tidak di localStorage/sessionStorage)
+            let adminToken = null;
+            let adminUsername = null;
+            let draftImages = [];
+            let editingEventId = null;
+            let editingRoutineId = null;
+
+            const isDesktopViewport = () => window.innerWidth >= 768;
+
+            const renderRoutineImagePreview = () => {
+                if (!routineImagePreview) return;
+                routineImagePreview.replaceChildren();
+                const src = routineImageUrl.value.trim();
+                if (!isSafeImageUrl(src)) {
+                    routineImagePreview.classList.add('hidden');
+                    return;
+                }
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = 'Preview program rutin';
+                img.referrerPolicy = 'no-referrer';
+                img.className = 'w-full h-full object-cover';
+                img.onerror = () => {
+                    routineImagePreview.classList.add('hidden');
+                };
+                routineImagePreview.appendChild(img);
+                routineImagePreview.classList.remove('hidden');
+            };
+
+            const resetToCreateEventMode = (keepStatus = false) => {
+                editingEventId = null;
+                editingRoutineId = null;
+                routineForm.classList.add('hidden');
+                eventForm.classList.remove('hidden');
+                evtFormHeading.textContent = 'Tambah Event Timeline';
+                evtCancelEditBtn.classList.add('hidden');
+                evtSubmitBtn.textContent = 'Publikasikan ke Timeline';
+                evtDate.value = '';
+                evtCategory.value = 'Event Workshop';
+                evtLocation.value = 'UPN "Veteran" Jawa Timur';
+                evtTitle.value = '';
+                evtDescription.value = '';
+                evtUrlInput.value = '';
+                draftImages = [];
+                renderDraftImages();
+                if (!keepStatus) {
+                    evtFormStatus.classList.add('hidden');
+                }
+                routineFormStatus.classList.add('hidden');
+                renderAdminEventsList();
+                renderAdminRoutinesList();
+            };
+
+            const startEditEvent = (evt) => {
+                editingRoutineId = null;
+                editingEventId = evt.id;
+                routineForm.classList.add('hidden');
+                eventForm.classList.remove('hidden');
+                evtFormHeading.textContent = 'Edit Event Timeline';
+                evtCancelEditBtn.classList.remove('hidden');
+                evtSubmitBtn.textContent = 'Simpan Perubahan';
+                evtDate.value = evt.date || '';
+                evtCategory.value = evt.category || '';
+                evtLocation.value = evt.location || '';
+                evtTitle.value = evt.title || '';
+                evtDescription.value = evt.description || '';
+                evtUrlInput.value = '';
+                draftImages = Array.isArray(evt.images) ? [...evt.images] : [];
+                renderDraftImages();
+                evtFormStatus.classList.add('hidden');
+                renderAdminEventsList();
+                renderAdminRoutinesList();
+            };
+
+            const startEditRoutine = (routine) => {
+                editingEventId = null;
+                editingRoutineId = routine.id;
+                eventForm.classList.add('hidden');
+                routineForm.classList.remove('hidden');
+                routineActiveUser.textContent = adminUsername || '';
+                routineLabel.value = routine.label || 'Program Rutin';
+                routineSubtitle.value = routine.subtitle || '';
+                routineTitle.value = routine.title || '';
+                routineDescription.value = routine.description || '';
+                routineImageUrl.value = routine.image || '';
+                routineFormStatus.classList.add('hidden');
+                renderRoutineImagePreview();
+                renderAdminEventsList();
+                renderAdminRoutinesList();
+            };
+
+            const showAdminView = (view) => {
+                setupForm.classList.add('hidden');
+                loginForm.classList.add('hidden');
+                dashboardView.classList.add('hidden');
+                adminLogoutBtn.classList.add('hidden');
+
+                if (view === 'setup') {
+                    adminModalCard.classList.remove('max-w-4xl');
+                    adminModalCard.classList.add('max-w-md');
+                    adminModalTitle.textContent = 'Aktivasi Admin';
+                    setupForm.classList.remove('hidden');
+                } else if (view === 'login') {
+                    adminModalCard.classList.remove('max-w-4xl');
+                    adminModalCard.classList.add('max-w-md');
+                    adminModalTitle.textContent = 'Masuk Admin';
+                    loginForm.classList.remove('hidden');
+                } else if (view === 'dashboard') {
+                    adminModalCard.classList.remove('max-w-md');
+                    adminModalCard.classList.add('max-w-4xl');
+                    adminModalTitle.textContent = 'Dashboard Program Timeline';
+                    adminLogoutBtn.classList.remove('hidden');
+                    adminActiveUser.textContent = adminUsername || '';
+                    routineActiveUser.textContent = adminUsername || '';
+                    dashboardView.classList.remove('hidden');
+                    renderAdminEventsList();
+                    renderAdminRoutinesList();
+                }
+            };
+
+            const renderDraftImages = () => {
+                evtImagesPreview.replaceChildren();
+                evtImagesCount.textContent = `${draftImages.length} foto`;
+
+                draftImages.forEach((src, index) => {
+                    const wrap = document.createElement('div');
+                    wrap.className = 'relative aspect-[4/3] rounded-lg overflow-hidden border border-white/15 bg-matte group';
+
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = `Preview ${index + 1}`;
+                    img.referrerPolicy = 'no-referrer';
+                    img.className = 'w-full h-full object-cover';
+                    wrap.appendChild(img);
+
+                    if (draftImages.length > 1) {
+                        const orderControls = document.createElement('div');
+                        orderControls.className = 'absolute bottom-1 left-1 flex items-center gap-1';
+
+                        if (index > 0) {
+                            const prevBtn = document.createElement('button');
+                            prevBtn.type = 'button';
+                            prevBtn.textContent = '←';
+                            prevBtn.setAttribute('aria-label', 'Geser foto ke kiri');
+                            prevBtn.className = 'w-5 h-5 rounded bg-black/80 text-white text-[11px] flex items-center justify-center hover:bg-brand transition-colors';
+                            prevBtn.addEventListener('click', () => {
+                                [draftImages[index - 1], draftImages[index]] = [draftImages[index], draftImages[index - 1]];
+                                renderDraftImages();
+                            });
+                            orderControls.appendChild(prevBtn);
+                        }
+
+                        if (index < draftImages.length - 1) {
+                            const nextBtn = document.createElement('button');
+                            nextBtn.type = 'button';
+                            nextBtn.textContent = '→';
+                            nextBtn.setAttribute('aria-label', 'Geser foto ke kanan');
+                            nextBtn.className = 'w-5 h-5 rounded bg-black/80 text-white text-[11px] flex items-center justify-center hover:bg-brand transition-colors';
+                            nextBtn.addEventListener('click', () => {
+                                [draftImages[index + 1], draftImages[index]] = [draftImages[index], draftImages[index + 1]];
+                                renderDraftImages();
+                            });
+                            orderControls.appendChild(nextBtn);
+                        }
+
+                        wrap.appendChild(orderControls);
+                    }
+
+                    const removeBtn = document.createElement('button');
+                    removeBtn.type = 'button';
+                    removeBtn.textContent = '×';
+                    removeBtn.setAttribute('aria-label', 'Hapus foto');
+                    removeBtn.className = 'absolute top-1 right-1 w-5 h-5 rounded-full bg-black/80 text-white text-xs flex items-center justify-center hover:bg-red-600 transition-colors';
+                    removeBtn.addEventListener('click', () => {
+                        draftImages.splice(index, 1);
+                        renderDraftImages();
+                    });
+                    wrap.appendChild(removeBtn);
+
+                    evtImagesPreview.appendChild(wrap);
+                });
+            };
+
+            const renderAdminEventsList = () => {
+                adminEventsList.replaceChildren();
+                adminEventsTotal.textContent = `${cachedEvents.length} event`;
+
+                if (cachedEvents.length === 0) {
+                    const empty = document.createElement('p');
+                    empty.className = 'text-xs text-muted';
+                    empty.textContent = 'Belum ada event di timeline.';
+                    adminEventsList.appendChild(empty);
+                    return;
+                }
+
+                cachedEvents.forEach((evt) => {
+                    const isEditing = editingEventId === evt.id;
+                    const item = document.createElement('div');
+                    item.className = `p-3.5 rounded-xl bg-matte border flex items-start justify-between gap-3 transition-colors ${isEditing ? 'border-accent/60' : 'border-white/10'}`;
+
+                    const info = document.createElement('div');
+                    info.className = 'min-w-0';
+
+                    const dateText = document.createElement('p');
+                    dateText.className = 'text-xs text-accent font-medium tabular-nums';
+                    dateText.textContent = evt.dateLabel || evt.date || '';
+                    info.appendChild(dateText);
+
+                    const titleText = document.createElement('p');
+                    titleText.className = 'text-sm font-semibold text-white truncate mt-0.5';
+                    titleText.textContent = evt.title || '';
+                    info.appendChild(titleText);
+
+                    const metaText = document.createElement('p');
+                    metaText.className = 'text-xs text-muted mt-1';
+                    const count = Array.isArray(evt.images) ? evt.images.length : 0;
+                    metaText.textContent = `${evt.category || 'Event'} · ${count} foto`;
+                    info.appendChild(metaText);
+
+                    item.appendChild(info);
+
+                    const actions = document.createElement('div');
+                    actions.className = 'flex items-center gap-1.5 shrink-0';
+
+                    const editBtn = document.createElement('button');
+                    editBtn.type = 'button';
+                    editBtn.textContent = 'Edit';
+                    editBtn.className = `px-2.5 py-1.5 rounded-lg border text-xs transition-colors ${isEditing ? 'border-accent text-accent' : 'border-white/15 text-muted hover:text-accent hover:border-accent/50'}`;
+                    editBtn.addEventListener('click', () => startEditEvent(evt));
+                    actions.appendChild(editBtn);
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.textContent = 'Hapus';
+                    delBtn.className = 'px-2.5 py-1.5 rounded-lg border border-white/15 text-xs text-muted hover:text-red-400 hover:border-red-400/50 transition-colors';
+                    delBtn.addEventListener('click', async () => {
+                        if (!adminToken) return;
+                        delBtn.disabled = true;
+                        try {
+                            const res = await fetch(`/api/admin/events/${encodeURIComponent(evt.id)}`, {
+                                method: 'DELETE',
+                                headers: { Authorization: `Bearer ${adminToken}` },
+                            });
+                            if (res.status === 401) {
+                                adminToken = null;
+                                showAdminView('login');
+                                return;
+                            }
+                            const data = await res.json();
+                            if (res.ok && Array.isArray(data.events)) {
+                                if (editingEventId === evt.id) {
+                                    resetToCreateEventMode();
+                                }
+                                renderTimelineEvents(data.events);
+                                renderAdminEventsList();
+                            }
+                        } finally {
+                            delBtn.disabled = false;
+                        }
+                    });
+                    actions.appendChild(delBtn);
+
+                    item.appendChild(actions);
+                    adminEventsList.appendChild(item);
+                });
+            };
+
+            const renderAdminRoutinesList = () => {
+                if (!adminRoutinesList || !adminRoutinesTotal) return;
+                adminRoutinesList.replaceChildren();
+                adminRoutinesTotal.textContent = `${cachedRoutines.length} program`;
+
+                if (cachedRoutines.length === 0) {
+                    const empty = document.createElement('p');
+                    empty.className = 'text-xs text-muted';
+                    empty.textContent = 'Tidak ada program rutin tersimpan.';
+                    adminRoutinesList.appendChild(empty);
+                    return;
+                }
+
+                cachedRoutines.forEach((routine) => {
+                    const isEditing = editingRoutineId === routine.id;
+                    const item = document.createElement('div');
+                    item.className = `p-3.5 rounded-xl bg-matte border flex items-start justify-between gap-3 transition-colors ${isEditing ? 'border-accent/60' : 'border-white/10'}`;
+
+                    const info = document.createElement('div');
+                    info.className = 'min-w-0';
+
+                    const subText = document.createElement('p');
+                    subText.className = 'text-xs text-muted font-medium';
+                    subText.textContent = routine.subtitle || routine.label || 'Program Rutin';
+                    info.appendChild(subText);
+
+                    const titleText = document.createElement('p');
+                    titleText.className = 'text-sm font-semibold text-white truncate mt-0.5';
+                    titleText.textContent = routine.title || '';
+                    info.appendChild(titleText);
+
+                    item.appendChild(info);
+
+                    const actions = document.createElement('div');
+                    actions.className = 'flex items-center gap-1.5 shrink-0';
+
+                    const editBtn = document.createElement('button');
+                    editBtn.type = 'button';
+                    editBtn.textContent = 'Edit';
+                    editBtn.className = `px-2.5 py-1.5 rounded-lg border text-xs transition-colors ${isEditing ? 'border-accent text-accent' : 'border-white/15 text-muted hover:text-accent hover:border-accent/50'}`;
+                    editBtn.addEventListener('click', () => startEditRoutine(routine));
+                    actions.appendChild(editBtn);
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.textContent = 'Hapus';
+                    delBtn.className = 'px-2.5 py-1.5 rounded-lg border border-white/15 text-xs text-muted hover:text-red-400 hover:border-red-400/50 transition-colors';
+                    delBtn.addEventListener('click', async () => {
+                        if (!adminToken) return;
+                        delBtn.disabled = true;
+                        try {
+                            const res = await fetch(`/api/admin/routines/${encodeURIComponent(routine.id)}`, {
+                                method: 'DELETE',
+                                headers: { Authorization: `Bearer ${adminToken}` },
+                            });
+                            if (res.status === 401) {
+                                adminToken = null;
+                                showAdminView('login');
+                                return;
+                            }
+                            const data = await res.json();
+                            if (res.ok && Array.isArray(data.routines)) {
+                                if (editingRoutineId === routine.id) {
+                                    resetToCreateEventMode();
+                                }
+                                renderRoutinePrograms(data.routines);
+                                renderAdminRoutinesList();
+                            }
+                        } finally {
+                            delBtn.disabled = false;
+                        }
+                    });
+                    actions.appendChild(delBtn);
+
+                    item.appendChild(actions);
+                    adminRoutinesList.appendChild(item);
+                });
+            };
+
+            const openAdminModal = async () => {
+                if (!isDesktopViewport()) return;
+                adminModal.classList.remove('hidden');
+                adminModal.classList.add('flex');
+                setupError.classList.add('hidden');
+                loginError.classList.add('hidden');
+
+                try {
+                    const headers = adminToken ? { Authorization: `Bearer ${adminToken}` } : {};
+                    const res = await fetch('/api/admin/status', { headers });
+                    const status = await res.json();
+                    if (status.authenticated && adminToken) {
+                        adminUsername = status.username;
+                        showAdminView('dashboard');
+                    } else if (!status.configured) {
+                        adminToken = null;
+                        showAdminView('setup');
+                        setupUsername.focus();
+                    } else {
+                        adminToken = null;
+                        showAdminView('login');
+                        loginUsername.focus();
+                    }
+                } catch {
+                    showAdminView('login');
+                }
+            };
+
+            const closeAdminModal = () => {
+                adminModal.classList.add('hidden');
+                adminModal.classList.remove('flex');
+            };
+
+            if (programPatternTrigger) {
+                programPatternTrigger.addEventListener('click', openAdminModal);
+            }
+
+            if (adminCloseBtn) {
+                adminCloseBtn.addEventListener('click', closeAdminModal);
+            }
+
+            adminModal.addEventListener('click', (event) => {
+                if (event.target === adminModal) {
+                    closeAdminModal();
+                }
+            });
+
+            window.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && !adminModal.classList.contains('hidden')) {
+                    closeAdminModal();
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (!isDesktopViewport() && !adminModal.classList.contains('hidden')) {
+                    closeAdminModal();
+                }
+            });
+
+            if (adminLogoutBtn) {
+                adminLogoutBtn.addEventListener('click', () => {
+                    adminToken = null;
+                    adminUsername = null;
+                    loginPassword.value = '';
+                    resetToCreateEventMode();
+                    showAdminView('login');
+                });
+            }
+
+            setupForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                setupError.classList.add('hidden');
+
+                if (setupPassword.value !== setupPasswordConfirm.value) {
+                    setupError.textContent = 'Konfirmasi password tidak cocok.';
+                    setupError.classList.remove('hidden');
+                    return;
+                }
+
+                try {
+                    const res = await fetch('/api/admin/setup', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            username: setupUsername.value.trim(),
+                            password: setupPassword.value,
+                        }),
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                        setupError.textContent = data.error || 'Gagal membuat akun admin.';
+                        setupError.classList.remove('hidden');
+                        return;
+                    }
+                    adminToken = data.token;
+                    adminUsername = data.username;
+                    setupPassword.value = '';
+                    setupPasswordConfirm.value = '';
+                    showAdminView('dashboard');
+                } catch {
+                    setupError.textContent = 'Gagal terhubung ke server.';
+                    setupError.classList.remove('hidden');
+                }
+            });
+
+            loginForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                loginError.classList.add('hidden');
+
+                try {
+                    const res = await fetch('/api/admin/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            username: loginUsername.value.trim(),
+                            password: loginPassword.value,
+                        }),
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                        loginError.textContent = data.error || 'Username atau password salah.';
+                        loginError.classList.remove('hidden');
+                        return;
+                    }
+                    adminToken = data.token;
+                    adminUsername = data.username;
+                    loginPassword.value = '';
+                    showAdminView('dashboard');
+                } catch {
+                    loginError.textContent = 'Gagal terhubung ke server.';
+                    loginError.classList.remove('hidden');
+                }
+            });
+
+            const readFileAsDataUrl = (file) =>
+                new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = () => reject(new Error('Gagal membaca file'));
+                    reader.readAsDataURL(file);
+                });
+
+            evtFileInput.addEventListener('change', async () => {
+                if (!adminToken || !evtFileInput.files?.length) return;
+                evtFormStatus.classList.add('hidden');
+
+                for (const file of Array.from(evtFileInput.files)) {
+                    if (draftImages.length >= 8) break;
+                    try {
+                        const dataUrl = await readFileAsDataUrl(file);
+                        const res = await fetch('/api/admin/upload', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                Authorization: `Bearer ${adminToken}`,
+                            },
+                            body: JSON.stringify({ dataUrl }),
+                        });
+                        const data = await res.json();
+                        if (res.ok && data.url) {
+                            draftImages.push(data.url);
+                            renderDraftImages();
+                        } else {
+                            evtFormStatus.textContent = data.error || 'Gagal mengunggah gambar.';
+                            evtFormStatus.className = 'text-xs text-red-400';
+                        }
+                    } catch {
+                        evtFormStatus.textContent = 'Gagal memproses file gambar.';
+                        evtFormStatus.className = 'text-xs text-red-400';
+                    }
+                }
+                evtFileInput.value = '';
+            });
+
+            evtUrlAddBtn.addEventListener('click', () => {
+                const url = evtUrlInput.value.trim();
+                if (!isSafeImageUrl(url)) {
+                    evtFormStatus.textContent = 'Masukkan URL gambar http/https yang valid.';
+                    evtFormStatus.className = 'text-xs text-red-400';
+                    return;
+                }
+                if (draftImages.length >= 8) return;
+                draftImages.push(url);
+                evtUrlInput.value = '';
+                evtFormStatus.classList.add('hidden');
+                renderDraftImages();
+            });
+
+            evtCancelEditBtn.addEventListener('click', () => resetToCreateEventMode());
+            routineCancelEditBtn.addEventListener('click', () => resetToCreateEventMode());
+            routineImageUrl.addEventListener('input', renderRoutineImagePreview);
+
+            routineFileInput.addEventListener('change', async () => {
+                if (!adminToken || !routineFileInput.files?.length) return;
+                routineFormStatus.classList.add('hidden');
+                const file = routineFileInput.files[0];
+                try {
+                    const dataUrl = await readFileAsDataUrl(file);
+                    const res = await fetch('/api/admin/upload', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            Authorization: `Bearer ${adminToken}`,
+                        },
+                        body: JSON.stringify({ dataUrl }),
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.url) {
+                        routineImageUrl.value = data.url;
+                        renderRoutineImagePreview();
+                    } else {
+                        routineFormStatus.textContent = data.error || 'Gagal mengunggah gambar.';
+                        routineFormStatus.className = 'text-xs text-red-400';
+                    }
+                } catch {
+                    routineFormStatus.textContent = 'Gagal memproses file gambar.';
+                    routineFormStatus.className = 'text-xs text-red-400';
+                }
+                routineFileInput.value = '';
+            });
+
+            eventForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                if (!adminToken) return;
+                evtFormStatus.classList.add('hidden');
+
+                if (draftImages.length === 0) {
+                    evtFormStatus.textContent = 'Tambahkan minimal 1 foto dokumentasi.';
+                    evtFormStatus.className = 'text-xs text-red-400';
+                    return;
+                }
+
+                const isEditing = Boolean(editingEventId);
+                const endpoint = isEditing
+                    ? `/api/admin/events/${encodeURIComponent(editingEventId)}`
+                    : '/api/admin/events';
+
+                evtSubmitBtn.disabled = true;
+                try {
+                    const res = await fetch(endpoint, {
+                        method: isEditing ? 'PUT' : 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            Authorization: `Bearer ${adminToken}`,
+                        },
+                        body: JSON.stringify({
+                            date: evtDate.value,
+                            category: evtCategory.value.trim(),
+                            location: evtLocation.value.trim(),
+                            title: evtTitle.value.trim(),
+                            description: evtDescription.value.trim(),
+                            images: draftImages,
+                        }),
+                    });
+                    if (res.status === 401) {
+                        adminToken = null;
+                        showAdminView('login');
+                        return;
+                    }
+                    const data = await res.json();
+                    if (!res.ok) {
+                        evtFormStatus.textContent = data.error || 'Gagal menyimpan event.';
+                        evtFormStatus.className = 'text-xs text-red-400';
+                        return;
+                    }
+
+                    renderTimelineEvents(data.events);
+                    resetToCreateEventMode(true);
+                    evtFormStatus.textContent = isEditing
+                        ? 'Perubahan event berhasil disimpan.'
+                        : 'Event berhasil ditambahkan ke timeline.';
+                    evtFormStatus.className = 'text-xs text-accent';
+                } catch {
+                    evtFormStatus.textContent = 'Gagal terhubung ke server.';
+                    evtFormStatus.className = 'text-xs text-red-400';
+                } finally {
+                    evtSubmitBtn.disabled = false;
+                }
+            });
+
+            routineForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                if (!adminToken || !editingRoutineId) return;
+                routineFormStatus.classList.add('hidden');
+
+                const imageUrl = routineImageUrl.value.trim();
+                if (!isSafeImageUrl(imageUrl)) {
+                    routineFormStatus.textContent = 'Masukkan URL atau unggah foto program yang valid.';
+                    routineFormStatus.className = 'text-xs text-red-400';
+                    return;
+                }
+
+                routineSubmitBtn.disabled = true;
+                try {
+                    const res = await fetch(`/api/admin/routines/${encodeURIComponent(editingRoutineId)}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            Authorization: `Bearer ${adminToken}`,
+                        },
+                        body: JSON.stringify({
+                            label: routineLabel.value.trim(),
+                            subtitle: routineSubtitle.value.trim(),
+                            title: routineTitle.value.trim(),
+                            description: routineDescription.value.trim(),
+                            image: imageUrl,
+                        }),
+                    });
+                    if (res.status === 401) {
+                        adminToken = null;
+                        showAdminView('login');
+                        return;
+                    }
+                    const data = await res.json();
+                    if (!res.ok) {
+                        routineFormStatus.textContent = data.error || 'Gagal memperbarui program rutin.';
+                        routineFormStatus.className = 'text-xs text-red-400';
+                        return;
+                    }
+
+                    renderRoutinePrograms(data.routines);
+                    resetToCreateEventMode(true);
+                    evtFormStatus.textContent = 'Perubahan program rutin berhasil disimpan.';
+                    evtFormStatus.className = 'text-xs text-accent';
+                } catch {
+                    routineFormStatus.textContent = 'Gagal terhubung ke server.';
+                    routineFormStatus.className = 'text-xs text-red-400';
+                } finally {
+                    routineSubmitBtn.disabled = false;
+                }
+            });
+        })();
+    </script>
 
 </body>
 

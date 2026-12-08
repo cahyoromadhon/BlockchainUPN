@@ -28,18 +28,26 @@ const lineArt = {
             <path d="M95 162 146 192M434 356l-50-28"></path>
         </svg>`,
     program: `
-        <svg aria-hidden="true" viewBox="0 0 640 360" fill="none" stroke="currentColor" stroke-width="1"
-            class="absolute right-0 top-24 w-[34rem] max-w-[92vw] text-white opacity-10 pointer-events-none">
-            <path d="M40 72h120l42 42h112l52-52h150"></path>
-            <path d="M96 292h108l58-58h92l48-48h178"></path>
-            <path d="M278 114v120M366 62v124M452 186v106"></path>
-            <rect x="148" y="52" width="24" height="24" transform="rotate(45 148 52)"></rect>
-            <rect x="354" y="102" width="24" height="24" transform="rotate(45 354 102)"></rect>
-            <rect x="440" y="268" width="24" height="24" transform="rotate(45 440 268)"></rect>
-            <circle cx="202" cy="114" r="4" fill="currentColor"></circle>
-            <circle cx="366" cy="186" r="4" fill="currentColor"></circle>
-            <circle cx="500" cy="72" r="4" fill="currentColor"></circle>
-        </svg>`,
+        <div class="hidden md:block absolute right-0 top-14 w-[34rem] max-w-[92vw] aspect-[16/9] pointer-events-none z-20">
+            <svg aria-hidden="true" viewBox="0 0 640 360" fill="none" stroke="currentColor" stroke-width="1"
+                class="w-full h-full text-white opacity-10 pointer-events-none">
+                <path d="M40 72h120l42 42h112l52-52h150"></path>
+                <path d="M96 292h108l58-58h92l48-48h178"></path>
+                <path d="M278 114v120M366 62v124M452 186v106"></path>
+                <rect x="148" y="52" width="24" height="24" transform="rotate(45 148 52)"></rect>
+                <rect x="440" y="268" width="24" height="24" transform="rotate(45 440 268)"></rect>
+                <circle cx="202" cy="114" r="4" fill="currentColor"></circle>
+                <circle cx="366" cy="186" r="4" fill="currentColor"></circle>
+                <circle cx="500" cy="72" r="4" fill="currentColor"></circle>
+            </svg>
+            <button id="program-pattern-trigger" type="button" aria-label="Akses Admin"
+                class="absolute left-[52.34375%] top-[27.777778%] w-[5.9375%] h-[10.555556%] text-white opacity-10 hover:text-accent hover:opacity-90 transition-all duration-300 cursor-pointer pointer-events-auto focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/60 rounded-sm">
+                <svg aria-hidden="true" viewBox="335 100 38 38" fill="none" stroke="currentColor" stroke-width="1"
+                    class="w-full h-full pointer-events-none">
+                    <rect x="354" y="102" width="24" height="24" transform="rotate(45 354 102)" fill="transparent"></rect>
+                </svg>
+            </button>
+        </div>`,
     footer: `
         <svg aria-hidden="true" viewBox="0 0 520 260" fill="none" stroke="currentColor" stroke-width="1"
             class="absolute right-0 bottom-0 w-[32rem] max-w-[90vw] text-accent opacity-15 pointer-events-none">
