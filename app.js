@@ -34,8 +34,8 @@ const DEFAULT_EVENTS = [
     description:
       'Sesi workshop bersama Tangem membahas keamanan aset digital, konsep self-custody, manajemen private key, serta praktik langsung penggunaan hardware wallet bersama mahasiswa.',
     images: [
-      '/assets/aistudio/image_97342311.png',
-      '/assets/aistudio/image_0b9e8db6.png',
+      '/assets/tangem-workshop-1.webp',
+      '/assets/tangem-workshop-2.webp',
     ],
     createdAt: '2026-11-23T09:00:00.000Z',
   },
@@ -49,7 +49,7 @@ const DEFAULT_ROUTINES = [
     title: 'Learn',
     description:
       'Pelajari dasar blockchain, kriptografi, smart contract, Solidity, Rust, dan dApps melalui sesi belajar yang terarah.',
-    image: 'https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=600&q=80&fm=webp',
     alt: 'Sesi Belajar',
   },
   {
@@ -59,7 +59,7 @@ const DEFAULT_ROUTINES = [
     title: 'Build',
     description:
       'Ubah ide menjadi proyek Web3 nyata dengan bimbingan tentang pengembangan, keamanan, optimasi gas, dan deployment.',
-    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80&fm=webp',
     alt: 'Membangun Proyek',
   },
   {
@@ -69,7 +69,7 @@ const DEFAULT_ROUTINES = [
     title: 'Share',
     description:
       'Bagikan riset, temuan, dan ide Web3 melalui forum diskusi serta sesi presentasi komunitas.',
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80&fm=webp',
     alt: 'Berbagi Wawasan',
   },
   {
@@ -79,7 +79,7 @@ const DEFAULT_ROUTINES = [
     title: 'Collab',
     description:
       'Bangun koneksi dengan developer, designer, dan kontributor lain untuk mengerjakan proyek serta hackathon bersama.',
-    image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80&fm=webp',
     alt: 'Kolaborasi',
   },
 ];

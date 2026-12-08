@@ -1,0 +1,38 @@
+[
+  {
+    "id": "routine-learn",
+    "label": "Program Rutin",
+    "subtitle": "01 · Kurikulum",
+    "title": "Learn",
+    "description": "Pelajari dasar blockchain, kriptografi, smart contract, Solidity, Rust, dan dApps melalui sesi belajar yang terarah.",
+    "image": "https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=600&q=80&fm=webp",
+    "alt": "Sesi Belajar"
+  },
+  {
+    "id": "routine-build",
+    "label": "Program Rutin",
+    "subtitle": "02 · Praktik",
+    "title": "Build",
+    "description": "Ubah ide menjadi proyek Web3 nyata dengan bimbingan tentang pengembangan, keamanan, optimasi gas, dan deployment.",
+    "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80&fm=webp",
+    "alt": "Membangun Proyek"
+  },
+  {
+    "id": "routine-share",
+    "label": "Program Rutin",
+    "subtitle": "03 · Diskusi",
+    "title": "Share",
+    "description": "Bagikan riset, temuan, dan ide Web3 melalui forum diskusi serta sesi presentasi komunitas.",
+    "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80&fm=webp",
+    "alt": "Berbagi Wawasan"
+  },
+  {
+    "id": "routine-collab",
+    "label": "Program Rutin",
+    "subtitle": "04 · Kolaborasi",
+    "title": "Collab",
+    "description": "Bangun koneksi dengan developer, designer, dan kontributor lain untuk mengerjakan proyek serta hackathon bersama.",
+    "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80&fm=webp",
+    "alt": "Kolaborasi"
+  }
+]
